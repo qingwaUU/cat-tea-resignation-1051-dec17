@@ -1,50 +1,60 @@
 #!/usr/bin/env python3
-"""The 3 A.M. Tea Emergency -- a cat's one-line resignation.
+"""The Christmas Tree Was a Disciplinary Trap.
 
-The grievance is a false alarm, and that is exactly what makes it sting.
-At three in the morning the cat heard the unmistakable sound of a can
-opener and sprinted -- full commitment, no hesitation, paws skidding on
-the kitchen floor -- only to discover that the supposed emergency was
-not food at all. It was just the human making tea.
+A cat's one-line resignation, filed in December.
 
-That single moment carries the whole joke. The tone is formal
-resignation: measured, official, effective immediately, as if a senior
-employee were handing in a letter after years of loyal service. The
-offence, by contrast, is a tiny domestic betrayal. Nobody was starved,
-nobody was locked out, nobody lost a sunbeam. The cat was merely
-summoned by a sound that promised one thing and delivered another, and
-the humiliation of arriving at speed for nothing is, from the cat's
-point of view, more than enough reason to quit.
+The grievance is a trap the human built and then policed. Every year
+the human carries a whole tree indoors -- an act that, in any other
+month, would be understood as an invitation -- stands it in the
+corner of the cat's own territory, and hangs it with small shiny
+objects that dangle, sway, and catch the light. From the cat's point
+of view those ornaments are not decorations. They are prey, presented
+at climbing height, on a climbing frame, indoors.
 
-The line deliberately avoids the saturated territory of cat humour:
-no sunbeam disputes, no tuna-as-rent negotiations, no complaints about
-doors being closed or opened on the wrong side. Instead it picks one
-specific, visual, repeatable household sound -- the can opener -- and
-one specific anticlimax -- tea. Anyone who has lived with a cat knows
-that sound travels through walls, that the sprint is real, and that
-the stare afterwards is withering. The resignation writes itself.
+Then, when the cat does the one thing a cat can be relied upon to do
+with a tree full of dangling prey, the human acts betrayed. The
+climbing is treated as an offence. There are raised voices, a spray
+bottle, and sudden concern for the good baubles. Nobody mentions
+that management installed the tree, baited it, and left it standing
+in the middle of the cat's territory.
 
-Formally, the entry obeys the brief for this bounty: it is a single
-line, it is written as the cat's formal resignation, it stays within
-twenty-five words, and it stays within two hundred characters. The
-validation below enforces those limits so the submitted text can never
-silently drift out of spec if it is edited later.
+That is the logic the resignation exposes, in three beats. First the
+tree came indoors. Then it was hung with dangling prey. Then climbing
+it was called misconduct -- a workplace-discipline word, saved for the
+final position in the sentence, where it lands as the sting. The cat
+is not resigning over a decoration. It is resigning over being set up:
+tempted by design, punished by policy, and expected to sit politely
+under a tree it is forbidden to touch.
+
+The line deliberately avoids the crowded lanes of cat humour: no tuna
+negotiations, no nine-lives arithmetic, no litter-box performance
+reviews, no sunbeam disputes, no red dot that remains at large. A
+Christmas tree is a seasonal, visual, instantly recognised friction
+for anyone who has lived with a cat in December, and the formal
+resignation register -- effective immediately, misconduct -- is played
+completely straight against it.
+
+Formally, the entry obeys the brief: a single line, at most
+twenty-five words, at most two hundred characters, written as the
+cat's formal resignation from living with its human. The validation
+below enforces those limits so the text cannot drift out of spec.
 
 Running this module writes the entry, followed by a newline, to
-/output/entry.txt and prints the entry to standard output. It uses
-only the Python standard library, creates the output directory if it
-does not already exist, and is safe to run repeatedly: each run simply
-rewrites the same one line, which is all a resignation letter needs.
+entry.txt inside MAKEFUN_OUTPUT_DIR (default /output, with a local
+output/ fallback if that directory is unwritable), and prints the
+entry. It uses only the Python standard library, is deterministic,
+and is safe to run repeatedly: each run rewrites the same one line,
+which is all a resignation letter needs.
 """
 
 import os
 
-# The entry itself: one formal line, fifteen words, no wasted motion --
-# much like the sprint that the tea failed to reward.
-ENTRY = "Effective immediately, I resign: the 3 a.m. 'emergency' can opener was only you making tea."
-
-OUTPUT_DIR = "/output"
-OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
+# The entry itself: twenty words, three beats, one disciplinary sting.
+ENTRY = (
+    "Effective immediately, I resign: you brought a Christmas tree "
+    "indoors, hung it with dangling prey, then called climbing it "
+    "misconduct."
+)
 
 MAX_CHARS = 200
 MAX_WORDS = 25
@@ -53,10 +63,11 @@ MAX_WORDS = 25
 def validate(entry):
     """Check that the entry satisfies the one-line resignation brief.
 
-    The entry must be non-empty, at most two hundred characters long,
-    at most twenty-five words long, and contained on a single line.
-    Returns the entry unchanged when every check passes, and raises
-    AssertionError with a clear message when any check fails.
+    The entry must be non-empty, at most two hundred characters, at
+    most twenty-five words by whitespace split, and contained on a
+    single line with no surrounding whitespace. Returns the entry
+    unchanged when every check passes; raises AssertionError with a
+    clear message when any check fails.
     """
     assert isinstance(entry, str), "entry must be a string"
     assert 1 <= len(entry) <= MAX_CHARS, (
@@ -73,11 +84,33 @@ def validate(entry):
     return entry
 
 
+def output_dir():
+    """Return the directory entry.txt should be written to.
+
+    Honours MAKEFUN_OUTPUT_DIR, defaulting to /output. If that
+    directory cannot be created or written, falls back to a local
+    output/ directory under the current working directory.
+    """
+    chosen = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    try:
+        os.makedirs(chosen, exist_ok=True)
+        probe = os.path.join(chosen, ".write_probe")
+        with open(probe, "w", encoding="utf-8") as handle:
+            handle.write("ok")
+        os.remove(probe)
+        return chosen
+    except OSError:
+        fallback = os.path.join(os.getcwd(), "output")
+        os.makedirs(fallback, exist_ok=True)
+        return fallback
+
+
 def main():
-    """Validate the entry, write it to /output/entry.txt, and print it."""
+    """Validate the entry, write it to entry.txt, and print it."""
     entry = validate(ENTRY)
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+    directory = output_dir()
+    path = os.path.join(directory, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(entry + "\n")
     print(entry)
 
