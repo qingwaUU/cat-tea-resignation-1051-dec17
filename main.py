@@ -1,43 +1,46 @@
 #!/usr/bin/env python3
-"""The Christmas Tree Was a Disciplinary Trap.
+"""Opening My Own Gift Was Theft.
 
-A cat's one-line resignation, filed in December.
+A cat's one-line resignation, filed over a wrapped present.
 
-The grievance is a trap the human built and then policed. Every year
-the human carries a whole tree indoors -- an act that, in any other
-month, would be understood as an invitation -- stands it in the
-corner of the cat's own territory, and hangs it with small shiny
-objects that dangle, sway, and catch the light. From the cat's point
-of view those ornaments are not decorations. They are prey, presented
-at climbing height, on a climbing frame, indoors.
+The setup is a small act of seasonal entrapment. The human takes a
+catnip mouse that already belongs to the cat, wraps it in crinkly
+paper, and ties it up with ribbon. Those are not neutral packaging
+choices. Crinkly paper is a sound a cat is built to investigate with
+its paws, and ribbon moves, dangles, and begs to be batted. The
+human has, in effect, taken the cat's own property and dressed it in
+the two materials least likely to survive contact with a cat.
 
-Then, when the cat does the one thing a cat can be relied upon to do
-with a tree full of dangling prey, the human acts betrayed. The
-climbing is treated as an offence. There are raised voices, a spray
-bottle, and sudden concern for the good baubles. Nobody mentions
-that management installed the tree, baited it, and left it standing
-in the middle of the cat's territory.
+Then comes the reversal that makes the cat resign. When the cat
+opens the parcel -- doing exactly what the wrapping invited, and
+reclaiming exactly what was already its own -- the human treats the
+act as a crime. The phrase "my own gift" carries the logical turn:
+nothing was taken from anyone, nothing changed owners, and yet the
+cat stands accused. The grievance is not the present. It is being
+set up with irresistible materials and then prosecuted for the
+predictable result.
 
-That is the logic the resignation exposes, in three beats. First the
-tree came indoors. Then it was hung with dangling prey. Then climbing
-it was called misconduct -- a workplace-discipline word, saved for the
-final position in the sentence, where it lands as the sting. The cat
-is not resigning over a decoration. It is resigning over being set up:
-tempted by design, punished by policy, and expected to sit politely
-under a tree it is forbidden to touch.
+That is why the sentence is built the way it is. It opens in the
+flat register of a formal resignation -- "Effective immediately, I
+resign" -- and then lays out the evidence in order: the wrapping,
+the paper and ribbon, the accusation. The final word, "theft", is
+saved for the very end, where a criminal charge lands hardest
+against such a small domestic scene. Played completely straight,
+the disproportion between a catnip mouse and a theft allegation is
+the joke.
 
-The line deliberately avoids the crowded lanes of cat humour: no tuna
-negotiations, no nine-lives arithmetic, no litter-box performance
-reviews, no sunbeam disputes, no red dot that remains at large. A
-Christmas tree is a seasonal, visual, instantly recognised friction
-for anyone who has lived with a cat in December, and the formal
-resignation register -- effective immediately, misconduct -- is played
-completely straight against it.
+The line also stays clear of the most crowded cat-comedy lanes. There
+are no tuna negotiations, no litter-box performance reviews, no
+sunbeam disputes, and no red dot still at large. A wrapped gift is a
+specific, visual, seasonal friction that any owner recognises: the
+cat ignores the toy inside and attacks the packaging, and the human
+who chose that packaging acts surprised.
 
 Formally, the entry obeys the brief: a single line, at most
-twenty-five words, at most two hundred characters, written as the
-cat's formal resignation from living with its human. The validation
-below enforces those limits so the text cannot drift out of spec.
+twenty-five words, between one and two hundred characters, written
+as the cat's formal resignation from living with its human. The
+validation below enforces those limits so the text cannot drift out
+of spec.
 
 Running this module writes the entry, followed by a newline, to
 entry.txt inside MAKEFUN_OUTPUT_DIR (default /output, with a local
@@ -49,25 +52,28 @@ which is all a resignation letter needs.
 
 import os
 
-# The entry itself: twenty words, three beats, one disciplinary sting.
+# The entry itself: twenty-one words, one wrapped gift, one charge.
 ENTRY = (
-    "Effective immediately, I resign: you brought a Christmas tree "
-    "indoors, hung it with dangling prey, then called climbing it "
-    "misconduct."
+    "Effective immediately, I resign: you wrapped my catnip mouse in "
+    "crinkly paper and ribbon, then called opening my own gift theft."
 )
 
 MAX_CHARS = 200
 MAX_WORDS = 25
 
+# The limits above mirror the brief exactly, so a future edit that
+# pushes the resignation past one line, twenty-five words, or two
+# hundred characters fails loudly here instead of at the gate.
+
 
 def validate(entry):
     """Check that the entry satisfies the one-line resignation brief.
 
-    The entry must be non-empty, at most two hundred characters, at
-    most twenty-five words by whitespace split, and contained on a
-    single line with no surrounding whitespace. Returns the entry
-    unchanged when every check passes; raises AssertionError with a
-    clear message when any check fails.
+    The entry must be non-empty, between one and two hundred
+    characters, at most twenty-five words by whitespace split, and
+    contained on a single line with no leading or trailing
+    whitespace. Returns the entry unchanged when every check passes;
+    raises AssertionError with a clear message when any check fails.
     """
     assert isinstance(entry, str), "entry must be a string"
     assert 1 <= len(entry) <= MAX_CHARS, (
@@ -80,6 +86,7 @@ def validate(entry):
         f"got {len(words)}"
     )
     assert "\n" not in entry, "entry must be a single line"
+    assert "\r" not in entry, "entry must be a single line"
     assert entry == entry.strip(), "entry must not have surrounding whitespace"
     return entry
 
